@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Chronicle News{% endblock %}
+
+{% block content %}
+<h2 class="page-title" id="home-title">Latest Updates</h2>
+
+<div class="articles-grid" id="articles-feed">
+    {% for article in object_list %}
+        <article class="article-card" id="article-card-{{ article.pk }}">
+            <div>
+                {% if article.image %}
+                    <a href="{% url 'article_detail' article.pk %}">
+                        <img src="{{ article.image.url }}" alt="{{ article.title }}" class="article-card-image" id="img-card-{{ article.pk }}">
+                    </a>
+                {% endif %}
+                <h3 class="card-title">
+                    <a href="{% url 'article_detail' article.pk %}" id="link-title-{{ article.pk }}">{{ article.title }}</a>
+                </h3>
+                <p class="card-body">
+                    {{ article.body|truncatewords:30 }}
+                </p>
+            </div>
+            
+            <div class="card-meta">
+                <span class="author-badge">
+                    <span class="avatar-init" title="Author: {{ article.author.username }}">
+                        {{ article.author.username|slice:":1"|upper }}
+                    </span>
+                    {{ article.author.username }}
+                </span>
+                
+                <a href="{% url 'article_detail' article.pk %}" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" id="btn-read-{{ article.pk }}">Read More &rarr;</a>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state" id="empty-feed">
+            <h3>No articles found</h3>
+            <p style="margin-bottom: 1.5rem;">Be the first one to publish an article on Chronicle News!</p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'article_new' %}" class="btn btn-primary" id="btn-empty-create">Create Article</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary" id="btn-empty-login">Log In to Write</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

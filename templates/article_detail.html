@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.title }} - Chronicle News{% endblock %}
+
+{% block content %}
+<article class="article-detail-container" id="article-detail-{{ object.pk }}">
+    <header class="detail-header">
+        <h2 class="detail-title" id="article-title">{{ object.title }}</h2>
+        <div class="detail-meta">
+            <span class="author-badge" id="article-author">
+                <span class="avatar-init">{{ object.author.username|slice:":1"|upper }}</span>
+                Published by <strong>{{ object.author.username }}</strong>
+            </span>
+            
+            {% if object.author == user %}
+                <div class="article-actions" id="article-author-actions">
+                    <a href="{% url 'article_edit' object.pk %}" class="btn btn-secondary" id="btn-edit-article">Edit</a>
+                    <a href="{% url 'article_delete' object.pk %}" class="btn btn-danger" id="btn-delete-article">Delete</a>
+                </div>
+            {% endif %}
+        </div>
+    </header>
+
+    {% if object.image %}
+        <div class="article-detail-image-container">
+            <img src="{{ object.image.url }}" alt="{{ object.title }}" class="article-detail-image" id="img-detail-{{ object.pk }}">
+        </div>
+    {% endif %}
+
+    <div class="detail-body" id="article-body">
+        {{ object.body }}
+    </div>
+
+    <!-- Comments Section -->
+    <section class="comments-section" id="comments-wrapper">
+        <h3 class="comments-title" id="comments-count">
+            Comments ({{ object.comments.count }})
+        </h3>
+
+        <div class="comment-list" id="comments-list">
+            {% for comment in object.comments.all %}
+                <div class="comment-card" id="comment-card-{{ comment.pk }}">
+                    <div class="comment-header">
+                        <span class="comment-author">
+                            <span class="avatar-init" style="width: 20px; height: 20px; font-size: 0.65rem;">
+                                {{ comment.author.username|slice:":1"|upper }}
+                            </span>
+                            {{ comment.author.username }}
+                        </span>
+                    </div>
+                    <p class="comment-body">{{ comment.comment }}</p>
+                </div>
+            {% empty %}
+                <p style="color: var(--text-muted); font-style: italic; margin-bottom: 2rem;" id="no-comments-msg">No comments yet. Be the first to share your thoughts!</p>
+            {% endfor %}
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="comment-form-container" id="comment-form-box">
+                <h4>Leave a Comment</h4>
+                <form action="{% url 'comment_new' object.pk %}" method="post" id="add-comment-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <textarea name="comment" required placeholder="Write your comment here..." id="input-comment-text"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-comment">Post Comment</button>
+                </form>
+            </div>
+        {% else %}
+            <p style="color: var(--text-muted); font-size: 0.95rem; text-align: center; background-color: rgba(255, 255, 255, 0.02); padding: 1rem; border-radius: 0.5rem; border: 1px dashed var(--border);" id="login-to-comment-msg">
+                Please <a href="{% url 'login' %}?next={{ request.path }}" style="font-weight: 600;">log in</a> to post comments.
+            </p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

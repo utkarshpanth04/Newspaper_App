@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Article - {{ object.title }} - Chronicle News{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 500px; text-align: center;">
+    <h2 class="page-title" style="margin-bottom: 1.5rem; color: var(--danger); text-align: center;">Delete Article?</h2>
+    
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+        Are you sure you want to permanently delete the article <strong>"{{ object.title }}"</strong>? This action cannot be undone.
+    </p>
+
+    <form method="post" id="delete-article-form">
+        {% csrf_token %}
+        <div class="form-actions" style="justify-content: center;">
+            <button type="submit" class="btn btn-danger" id="btn-confirm-delete">Confirm Delete</button>
+            <a href="{% url 'article_detail' object.pk %}" class="btn btn-secondary" id="btn-cancel-delete">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

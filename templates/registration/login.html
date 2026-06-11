@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Log In - Chronicle News{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="page-title" style="margin-bottom: 1.5rem;">Welcome Back</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Log in to write articles, read comments, and share thoughts.</p>
+
+    {% if form.errors %}
+        <ul class="error-list" id="login-errors" style="margin-bottom: 1.5rem;">
+            <li>Your username and password didn't match. Please try again.</li>
+        </ul>
+    {% endif %}
+
+    <form method="post" id="login-form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <span class="help-text">{{ field.help_text }}</span>
+                {% endif %}
+                {% if field.errors %}
+                    <ul class="error-list">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="btn-login-submit">Log In</button>
+    </form>
+
+    <div class="auth-switch">
+        Don't have an account? <a href="{% url 'signup' %}" id="link-goto-signup">Sign Up</a>
+    </div>
+</div>
+{% endblock %}

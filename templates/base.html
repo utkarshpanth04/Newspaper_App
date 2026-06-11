@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chronicle News{% endblock %}</title>
+    <!-- SEO and Meta Tags -->
+    <meta name="description" content="Stay updated with the latest news, insightful articles, and updates on Chronicle News.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="brand-link" id="brand-logo">
+                <span class="avatar-init">C</span> Chronicle News
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'home' %}" class="nav-link" id="nav-home">Home</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'article_new' %}" class="btn btn-primary" id="nav-new-article">+ Write Article</a></li>
+                        <li>
+                            <span class="nav-link" style="cursor: default; font-weight: 600;" id="user-display">
+                                Hello, {{ user.username }}
+                            </span>
+                        </li>
+                        <li>
+                            <form action="{% url 'logout' %}" method="post" style="display: inline;" id="logout-form">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link" style="background: none; border: none; cursor: pointer; font: inherit;" id="nav-logout">Log Out</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}" class="nav-link" id="nav-login">Log In</a></li>
+                        <li><a href="{% url 'signup' %}" class="btn btn-primary" id="nav-signup">Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; {% now "Y" %} Chronicle News. Built with Django and modern design. All rights reserved.</p>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
